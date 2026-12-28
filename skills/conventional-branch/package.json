@@ -1,0 +1,14 @@
+{
+  "name": "@openeditorflow/skill-conventional-branch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Create and validate Conventional Branch names for feature, bugfix, hotfix, release, chore, and AI agent work.",
+  "license": "MIT",
+  "keywords": ["openeditorflow", "skill", "conventional-branch"],
+  "files": ["SKILL.md", "ATTRIBUTION.md", "LICENSE", "CHANGELOG.md"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/engrtarun/OpenEditorFlow.git",
+    "directory": "skills/conventional-branch"
+  }
+}

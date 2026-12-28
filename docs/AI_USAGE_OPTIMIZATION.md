@@ -115,7 +115,7 @@ On OpenCode 2.x the installer drops the plugin in the global config's
 the global `AGENTS.md` (checked on OpenCode 2.0.22+). Because the rules are
 fixed text, subagents keep caveman style until removed.
 
-**Per repository:** `.opencode/skill/caveman/` is vendored here (Apache-2.0,
+**Per repository:** `skills/caveman/` is vendored here (Apache-2.0,
 see `ATTRIBUTION.md` and `LICENSE`).
 
 ## 4. billion-context — long-session compression
@@ -179,7 +179,7 @@ commands (`/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`,
 `/ponytail-gain`, `/ponytail-help`, `/ponytail-task-to-pr`) and a compact
 `AGENTS.md` ruleset.
 
-**Per repository:** `.opencode/skill/ponytail/` is vendored here (MIT, see
+**Per repository:** `skills/ponytail/` is vendored here (MIT, see
 `ATTRIBUTION.md` and `LICENSE`). The plugin is optional; the skill and the
 managed `AGENTS.md` block carry the core rules.
 
@@ -222,9 +222,9 @@ and only adds missing `.gitignore` patterns (`.codegraph/`).
 | Path | Purpose |
 | --- | --- |
 | `AGENTS.md` `<!-- BEGIN:ai-usage-stack -->` block | Tells every agent the order: CodeGraph → RTK → Ponytail/Caveman → compact/model switch |
-| `.opencode/skill/ai-usage-stack/SKILL.md` | On-demand checklist for the stack |
-| `.opencode/skill/ponytail/` | Vendored Ponytail skill + MIT license/attribution |
-| `.opencode/skill/caveman/` | Vendored Caveman skill + Apache-2.0 license/notice/attribution |
+| `skills/ai-usage-stack/SKILL.md` | On-demand checklist for the stack |
+| `skills/ponytail/` | Vendored Ponytail skill + MIT license/attribution |
+| `skills/caveman/` | Vendored Caveman skill + Apache-2.0 license/notice/attribution |
 | `docs/AI_USAGE_OPTIMIZATION.md` | This guide |
 | `.gitignore` | `.codegraph/` so the local index is never committed |
 

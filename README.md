@@ -20,15 +20,16 @@
 
 | Path | Purpose |
 | --- | --- |
-| [`.opencode/skill/`](.opencode/skill/README.md) | Reusable editing and repo-workflow skills. One folder per skill with a `SKILL.md`. |
+| [`skills/`](skills/README.md) | Versioned editing and repo-workflow skills. Each folder has a `SKILL.md`, `package.json`, and `CHANGELOG.md`. |
 | [`docs/`](docs/) | Workflows, guides, and research notes. |
 | `.github/` | Issue forms, PR governance gate, and brand assets. |
 
 ### Editing skills
 
-Editing skills go in `.opencode/skill/<skill-name>/SKILL.md` so any OpenCode
-agent working in this repo can load them. Reference material for a skill stays
-next to that skill under `references/`.
+Versioned skills live in `skills/<skill-name>/` with `SKILL.md`, `package.json`,
+and `CHANGELOG.md`. Reference material stays next to the skill under
+`references/`. See [`skills/README.md`](skills/README.md) for versions and
+release steps.
 
 Workflow, guides, and research notes belong in `docs/` as Markdown files.
 
@@ -50,6 +51,7 @@ AI token-saving setup: [`docs/AI_USAGE_OPTIMIZATION.md`](docs/AI_USAGE_OPTIMIZAT
 
 ```bash
 npm test
+node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
 ```
 
 ### Contributing

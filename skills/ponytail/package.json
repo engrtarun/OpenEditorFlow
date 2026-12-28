@@ -1,0 +1,14 @@
+{
+  "name": "@openeditorflow/skill-ponytail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lazy senior dev mode: smallest complete change, no unrequested abstractions, and a readable reply.",
+  "license": "MIT",
+  "keywords": ["openeditorflow", "skill", "ponytail"],
+  "files": ["SKILL.md", "ATTRIBUTION.md", "LICENSE", "CHANGELOG.md"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/engrtarun/OpenEditorFlow.git",
+    "directory": "skills/ponytail"
+  }
+}

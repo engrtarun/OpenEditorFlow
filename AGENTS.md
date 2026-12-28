@@ -79,13 +79,13 @@ Clear names and narrative context are part of the definition of done.
 | Commit body | Explain the problem, why the change was made, and trade-offs | before/after behavior and user impact |
 | PR description | Summary, linked issue, changes, verification, risk/rollback | use `.github/pull_request_template.md` |
 
-Use the repository skills in `.opencode/skill/` for detailed guidance:
+Use the repository skills in `skills/` for detailed guidance:
 
 | Skill | Use it for |
 | --- | --- |
-| [`github-issues`](.opencode/skill/github-issues/SKILL.md) | Searching, creating, triaging, labelling, milestone assignment, linking, and evidence-based closure |
-| [`commit-message-storyteller`](.opencode/skill/commit-message-storyteller/SKILL.md) | Turning a diff into a why-focused Conventional Commit and clear PR narrative |
-| [`conventional-branch`](.opencode/skill/conventional-branch/SKILL.md) | Creating and validating consistent branch names |
+| [`github-issues`](skills/github-issues/SKILL.md) | Searching, creating, triaging, labelling, milestone assignment, linking, and evidence-based closure |
+| [`commit-message-storyteller`](skills/commit-message-storyteller/SKILL.md) | Turning a diff into a why-focused Conventional Commit and clear PR narrative |
+| [`conventional-branch`](skills/conventional-branch/SKILL.md) | Creating and validating consistent branch names |
 
 ### 3. Label policy
 
@@ -153,7 +153,7 @@ governance: `AGENTS.md`, issue/PR workflow, skills, and contributor templates.
 
 - [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md) — full issue, label, milestone, PR, and closure contract.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — contributor quick start.
-- [`.opencode/skill/README.md`](.opencode/skill/README.md) — repo-local skills index and attribution.
+- [`skills/README.md`](skills/README.md) — repo-local skills index and attribution.
 - [`.github/workflows/issue-label-gate.yml`](.github/workflows/issue-label-gate.yml) and [`.github/scripts/validate-pr-governance.mjs`](.github/scripts/validate-pr-governance.mjs) — enforced PR gate.
 - [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) and [`.github/pull_request_template.md`](.github/pull_request_template.md) — forms and PR checklist.
 <!-- END:issue-first-workflow -->
