@@ -1,0 +1,28 @@
+{
+  "comment": "Single source of truth for the README language bar. Order is display order: English first, Hindi second, then OpenMySet's README language order. English stays at README.md; translations live in readme/. scripts/check-readmes.mjs validates every README against this file.",
+  "languages": [
+    { "code": "en", "file": "README.md", "label": "English" },
+    { "code": "hi", "file": "readme/README.hi.md", "label": "हिन्दी" },
+    { "code": "zh", "file": "readme/README.zh.md", "label": "简体中文" },
+    { "code": "zht", "file": "readme/README.zht.md", "label": "繁體中文" },
+    { "code": "ko", "file": "readme/README.ko.md", "label": "한국어" },
+    { "code": "de", "file": "readme/README.de.md", "label": "Deutsch" },
+    { "code": "es", "file": "readme/README.es.md", "label": "Español" },
+    { "code": "fr", "file": "readme/README.fr.md", "label": "Français" },
+    { "code": "it", "file": "readme/README.it.md", "label": "Italiano" },
+    { "code": "da", "file": "readme/README.da.md", "label": "Dansk" },
+    { "code": "ja", "file": "readme/README.ja.md", "label": "日本語" },
+    { "code": "pl", "file": "readme/README.pl.md", "label": "Polski" },
+    { "code": "ru", "file": "readme/README.ru.md", "label": "Русский" },
+    { "code": "bs", "file": "readme/README.bs.md", "label": "Bosanski" },
+    { "code": "ar", "file": "readme/README.ar.md", "label": "العربية" },
+    { "code": "no", "file": "readme/README.no.md", "label": "Norsk" },
+    { "code": "br", "file": "readme/README.br.md", "label": "Português (Brasil)" },
+    { "code": "th", "file": "readme/README.th.md", "label": "ไทย" },
+    { "code": "tr", "file": "readme/README.tr.md", "label": "Türkçe" },
+    { "code": "uk", "file": "readme/README.uk.md", "label": "Українська" },
+    { "code": "bn", "file": "readme/README.bn.md", "label": "বাংলা" },
+    { "code": "gr", "file": "readme/README.gr.md", "label": "Ελληνικά" },
+    { "code": "vi", "file": "readme/README.vi.md", "label": "Tiếng Việt" }
+  ]
+}

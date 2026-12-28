@@ -5,7 +5,7 @@
   "description": "Editing skills, workflows, docs, and research.",
   "scripts": {
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "check": "node --check .github/scripts/validate-pr-governance.mjs && node --check scripts/release-skill.mjs",
+    "check": "node --check .github/scripts/validate-pr-governance.mjs && node --check scripts/release-skill.mjs && node --check scripts/check-readmes.mjs",
     "release:skill": "node scripts/release-skill.mjs"
   }
 }
