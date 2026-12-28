@@ -1,0 +1,14 @@
+{
+  "name": "@openeditorflow/skill-ai-usage-stack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Token-saving workflow for coding agents: CodeGraph, RTK, Caveman, billion-context, and Ponytail.",
+  "license": "MIT",
+  "keywords": ["openeditorflow", "skill", "ai-usage-stack"],
+  "files": ["SKILL.md", "LICENSE", "CHANGELOG.md"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/engrtarun/OpenEditorFlow.git",
+    "directory": "skills/ai-usage-stack"
+  }
+}

@@ -15,7 +15,7 @@ tests, workflow, or a one-line fix — follows the same issue-first workflow.
 2. **Read the workflow contract:**
    [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md).
    Coding agents should start with [`AGENTS.md`](AGENTS.md) and the
-   repo-local skills in [`.opencode/skill/`](.opencode/skill/README.md).
+   repo-local skills in [`skills/`](skills/README.md).
 3. **Create a branch** using the Conventional Branch convention with the issue
    number:
    ```bash
@@ -66,14 +66,14 @@ tests, workflow, or a one-line fix — follows the same issue-first workflow.
 The repository ships MIT-licensed skills adapted/vendored from
 [`github/awesome-copilot`](https://github.com/github/awesome-copilot):
 
-- [`.opencode/skill/github-issues`](.opencode/skill/github-issues/SKILL.md) —
+- [`skills/github-issues`](skills/github-issues/SKILL.md) —
   issue search, creation, triage, labels, milestones, closure.
-- [`.opencode/skill/commit-message-storyteller`](.opencode/skill/commit-message-storyteller/SKILL.md) —
+- [`skills/commit-message-storyteller`](skills/commit-message-storyteller/SKILL.md) —
   Conventional Commit and PR narratives.
-- [`.opencode/skill/conventional-branch`](.opencode/skill/conventional-branch/SKILL.md) —
+- [`skills/conventional-branch`](skills/conventional-branch/SKILL.md) —
   branch naming.
 
-See [`AGENTS.md`](AGENTS.md) and [`.opencode/skill/README.md`](.opencode/skill/README.md)
+See [`AGENTS.md`](AGENTS.md) and [`skills/README.md`](skills/README.md)
 for how agents must pair them with the issue-first rule.
 
 ## Translations

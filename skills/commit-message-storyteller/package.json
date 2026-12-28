@@ -1,0 +1,14 @@
+{
+  "name": "@openeditorflow/skill-commit-message-storyteller",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn git diffs and change descriptions into why-focused Conventional Commit messages and PR narratives.",
+  "license": "MIT",
+  "keywords": ["openeditorflow", "skill", "commit-message-storyteller"],
+  "files": ["SKILL.md", "ATTRIBUTION.md", "LICENSE", "CHANGELOG.md", "references"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/engrtarun/OpenEditorFlow.git",
+    "directory": "skills/commit-message-storyteller"
+  }
+}

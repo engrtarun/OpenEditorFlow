@@ -9,7 +9,7 @@
 This guide is the implementation contract behind the top-level callout in
 [`AGENTS.md`](../AGENTS.md) and the required `Issue & label gate` check. The
 same rules are available to coding agents through the repo-local skills in
-[`.opencode/skill/`](../.opencode/skill/README.md) and to GitHub Copilot via
+[`skills/`](../skills/README.md) and to GitHub Copilot via
 [`.github/copilot-instructions.md`](../.github/copilot-instructions.md).
 
 This workflow is maintained as a reusable kit in the OpenMySet repository.
@@ -73,9 +73,9 @@ Load the matching repo-local skill before doing this work.
 
 | Skill | Source | Use for |
 | --- | --- | --- |
-| [`github-issues`](../.opencode/skill/github-issues/SKILL.md) | Adapted from `github/awesome-copilot` (MIT) | Issue search, creation, triage, labels, milestones, linking, closure |
-| [`commit-message-storyteller`](../.opencode/skill/commit-message-storyteller/SKILL.md) | Vendored from `github/awesome-copilot` (MIT) | Turning diffs into narrative Conventional Commits and PR descriptions |
-| [`conventional-branch`](../.opencode/skill/conventional-branch/SKILL.md) | Vendored from `github/awesome-copilot` (MIT) | Branch naming and validation |
+| [`github-issues`](../skills/github-issues/SKILL.md) | Adapted from `github/awesome-copilot` (MIT) | Issue search, creation, triage, labels, milestones, linking, closure |
+| [`commit-message-storyteller`](../skills/commit-message-storyteller/SKILL.md) | Vendored from `github/awesome-copilot` (MIT) | Turning diffs into narrative Conventional Commits and PR descriptions |
+| [`conventional-branch`](../skills/conventional-branch/SKILL.md) | Vendored from `github/awesome-copilot` (MIT) | Branch naming and validation |
 
 ### Branch naming
 

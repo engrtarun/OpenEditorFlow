@@ -14,7 +14,7 @@ tracked issue in `engrtarun/OpenEditorFlow` with:
   optional `priority/*` or `severity:*`, minimal context labels; max 8);
 - a milestone;
 
-Use the repo-local skills in `.opencode/skill/`:
+Use the repo-local skills in `skills/`:
 
 - `github-issues` for issue search, creation, labels, milestones, and closure;
 - `conventional-branch` for `type/issue-<n>-<description>` branch names;
