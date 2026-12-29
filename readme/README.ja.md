@@ -9,9 +9,9 @@
 </p>
 <p align="center">編集スキル、ワークフロー、ドキュメント、リサーチを一か所に。</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 ワークフロー、ガイド、リサーチメモは Markdown ファイルとして `docs/` に置きます。
 
+
 ### ワークフローとガバナンス
 
-このリポジトリは [OpenMySet](https://github.com/engrtarun/OpenMySet) の issue ファーストのワークフローに従います:
+このリポジトリはテンプレートではなく、編集スキルの個人カタログです。issue-label gate や OpenMySet のルールはありません。
 
-- **issue がなければ作業なし。** すべての変更は追跡された issue、ラベル、マイルストーンから始まります。
-- **ブランチと PR。** 規約に沿ったブランチを使い、PR の説明に `Closes #N` を含め、必須の **Issue & label gate** チェックに合格してください。
+- **各スキルに独自のバージョンがあります。** `elevenlabs-free-transcribe@<version>` タグでバージョンごとの ZIP を公開します。
 - **エージェント規約。** 編集前に [`AGENTS.md`](../AGENTS.md) を読んでください。
 
-完全な規約: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md)。
-AI トークン節約の設定: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md)。
+最新の GitHub Release から ZIP をダウンロードしてスキルフォルダーに展開するか、CLI でインストールします:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+旧バージョンは個別のリリースアセットとして利用できます。各 ZIP の最上位に `<skill-name>/` フォルダーがあります。
 
 ### ローカルチェック
 
@@ -77,7 +82,7 @@ AI トークン節約の設定: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USA
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### コントリビュート

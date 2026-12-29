@@ -9,9 +9,9 @@
 </p>
 <p align="center">Compétences d'édition, workflows, docs et recherche au même endroit.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@ Les compétences versionnées se trouvent dans `skills/<skill-name>/` avec `SKIL
 
 Les workflows, guides et notes de recherche vont dans `docs/` sous forme de fichiers Markdown.
 
+
 ### Workflow et gouvernance
 
-Ce dépôt suit le workflow « issue d'abord » d'[OpenMySet](https://github.com/engrtarun/OpenMySet) :
+Ce dépôt n'est pas un modèle ; c'est un catalogue personnel de compétences d'édition. Il n'y a ni issue-label gate ni règles OpenMySet ici.
 
-- **Pas d'issue, pas de travail.** Chaque changement commence par une issue suivie, des labels et un jalon.
-- **Branches et PR.** Utilisez une branche conventionnelle, incluez `Closes #N` dans la description de la PR et passez le contrôle obligatoire **Issue & label gate**.
-- **Contrat des agents.** Lisez [`AGENTS.md`](../AGENTS.md) avant de modifier.
+- **Chaque compétence a sa version.** Les tags `elevenlabs-free-transcribe@<version>` publient un ZIP par version.
+- **Contrat de l'agent.** Lisez [`AGENTS.md`](../AGENTS.md) avant toute modification.
 
-Contrat complet : [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-Configuration d'économie de tokens IA : [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+Téléchargez le ZIP de la dernière version GitHub et extrayez-le dans le dossier des compétences, ou installez via CLI :
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Les anciennes versions sont disponibles comme assets individuels. Chaque ZIP contient un dossier `<skill-name>/` à la racine.
 
 ### Vérifications locales
 
@@ -77,7 +82,7 @@ Configuration d'économie de tokens IA : [`docs/AI_USAGE_OPTIMIZATION.md`](../do
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Contribuer

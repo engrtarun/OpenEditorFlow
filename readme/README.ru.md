@@ -9,9 +9,9 @@
 </p>
 <p align="center">Навыки редактирования, рабочие процессы, документация и исследования в одном месте.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 Рабочие процессы, руководства и исследовательские заметки хранятся в `docs/` в виде файлов Markdown.
 
+
 ### Рабочий процесс и управление
 
-Этот репозиторий следует подходу «сначала issue» от [OpenMySet](https://github.com/engrtarun/OpenMySet):
+Этот репозиторий не шаблон, а личный каталог навыков редактирования. Здесь нет issue-label gate и правил OpenMySet.
 
-- **Нет issue — нет работы.** Каждое изменение начинается с отслеживаемого issue, меток и этапа.
-- **Ветки и PR.** Используйте ветку по соглашению, добавляйте `Closes #N` в описание PR и проходите обязательную проверку **Issue & label gate**.
-- **Контракт агентов.** Прочитайте [`AGENTS.md`](../AGENTS.md) перед редактированием.
+- **У каждого навыка своя версия.** Теги `elevenlabs-free-transcribe@<version>` публикуют ZIP для каждой версии.
+- **Контракт агента.** Перед правкой прочитайте [`AGENTS.md`](../AGENTS.md).
 
-Полный контракт: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-Настройка экономии токенов ИИ: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+Скачайте ZIP из последнего GitHub Release и распакуйте в папку навыков или установите через CLI:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Старые версии доступны как отдельные ассеты релизов. В каждом ZIP есть верхняя папка `<skill-name>/`.
 
 ### Локальные проверки
 
@@ -77,7 +82,7 @@
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Участие

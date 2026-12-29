@@ -62,14 +62,13 @@ validator fails the build when any README has:
    node scripts/check-readmes.mjs
    ```
 
-6. Open a PR with a linked issue; `README multi-language lint` and
-   `Issue & label gate` must both pass.
+6. Open a PR; `README multi-language lint` must pass.
 
 ## Local commands
 
 ```bash
 node scripts/check-readmes.mjs            # validate all READMEs
 node scripts/check-readmes.mjs --root dir # validate a staged copy
-npm test                                  # governance, skills, and README suites
+npm test                                  # skills and README suites
 npm run check                             # syntax check for all scripts
 ```

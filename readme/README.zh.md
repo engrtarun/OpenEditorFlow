@@ -9,9 +9,9 @@
 </p>
 <p align="center">编辑技能、工作流、文档与研究，尽在一处。</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 工作流、指南和研究说明以 Markdown 文件形式放在 `docs/` 中。
 
+
 ### 工作流与治理
 
-本仓库遵循 [OpenMySet](https://github.com/engrtarun/OpenMySet) 的 issue 优先工作流：
+本仓库不是模板，而是个人编辑技能目录。这里没有 issue-label gate，也没有 OpenMySet 规则。
 
-- **无 issue，不工作。** 每项更改都从受跟踪的 issue、标签和里程碑开始。
-- **分支与 PR。** 使用约定式分支，在 PR 描述中包含 `Closes #N`，并通过必需的 **Issue & label gate** 检查。
+- **每个技能都有自己的版本。** `elevenlabs-free-transcribe@<version>` 标签为每个版本发布可下载的 ZIP。
 - **代理约定。** 编辑前请阅读 [`AGENTS.md`](../AGENTS.md)。
 
-完整约定：[`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md)。
-AI 省 token 配置：[`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md)。
+从最新 GitHub Release 下载 ZIP 并解压到技能目录，或通过 CLI 安装：
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+旧版本作为单独的 release 资源提供。每个 ZIP 顶层都有一个 `<skill-name>/` 目录。
 
 ### 本地检查
 
@@ -77,7 +82,7 @@ AI 省 token 配置：[`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZ
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### 贡献

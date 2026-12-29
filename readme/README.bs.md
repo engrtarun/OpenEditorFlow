@@ -9,9 +9,9 @@
 </p>
 <p align="center">Vještine uređivanja, tokovi rada, dokumentacija i istraživanje na jednom mjestu.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@ Verzionirane vještine nalaze se u `skills/<skill-name>/` s `SKILL.md`, `package
 
 Tokovi rada, vodiči i istraživačke bilješke pripadaju u `docs/` kao Markdown datoteke.
 
+
 ### Tok rada i upravljanje
 
-Ovaj repozitorij prati issue-first tok rada [OpenMySet](https://github.com/engrtarun/OpenMySet):
+Ovaj repozitorij nije predložak; osobni je katalog vještina uređivanja. Ovdje nema issue-label gate ni OpenMySet pravila.
 
-- **Bez issuea nema posla.** Svaka promjena počinje praćenim issueom, oznakama i miljokazom.
-- **Grane i PR-ovi.** Koristite konvencionalnu granu, uključite `Closes #N` u opis PR-a i položite obaveznu provjeru **Issue & label gate**.
-- **Ugovor za agente.** Pročitajte [`AGENTS.md`](../AGENTS.md) prije uređivanja.
+- **Svaka vještina ima svoju verziju.** Oznake `elevenlabs-free-transcribe@<version>` objavljuju ZIP za svaku verziju.
+- **Ugovor za agente.** Prije uređivanja pročitajte [`AGENTS.md`](../AGENTS.md).
 
-Potpuni ugovor: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-Postavka za uštedu AI tokena: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+Preuzmite ZIP s najnovijeg GitHub izdanja i raspakirajte u mapu vještina, ili instalirajte putem CLI-ja:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Starije verzije dostupne su kao zasebni asseti. Svaki ZIP sadrži mapu `<skill-name>/` na vrhu.
 
 ### Lokalne provjere
 
@@ -77,7 +82,7 @@ Postavka za uštedu AI tokena: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAG
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Doprinos

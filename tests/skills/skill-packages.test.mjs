@@ -1,22 +1,39 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseTag } from "../../scripts/release-skill.mjs";
+import { canonicalVersion, parseTag } from "../../scripts/release-skill.mjs";
 
 const ROOT = resolve(fileURLToPath(new URL("../../", import.meta.url)));
 const SKILLS_DIR = join(ROOT, "skills");
 const SCRIPT = join(ROOT, "scripts", "release-skill.mjs");
-const SKILLS = [
-  "ai-usage-stack",
-  "caveman",
-  "commit-message-storyteller",
-  "conventional-branch",
-  "github-issues",
-  "ponytail",
+
+const RELEASES = [
+  { legacy: "v1", semver: "1.0.0", files: 2 },
+  { legacy: "v2", semver: "2.0.0", files: 5 },
+  { legacy: "v2.1", semver: "2.1.0", files: 6 },
+  { legacy: "v2.2", semver: "2.2.0", files: 6 },
+  { legacy: "v3.0.0", semver: "3.0.0", files: 12 },
+  { legacy: "v3.0.1", semver: "3.0.1", files: 12 },
+  { legacy: "v3.0.2", semver: "3.0.2", files: 14 },
+  { legacy: "v3.0.3", semver: "3.0.3", files: 17 },
+];
+
+const DENY = [
+  "accounts.db",
+  "accounts.db-wal",
+  "accounts.json",
+  "accounts.txt",
+  "_states/a1.json",
+  "_profiles/a1/state.json",
+  "_raw_exports/a1.json",
+  "node_modules/playwright/index.js",
+  "package-lock.json",
+  "_speedrun_jobs.json",
+  "tmp.lock",
 ];
 
 function runRelease(args) {
@@ -43,91 +60,127 @@ test("every skill has versioned package metadata, changelog, and SKILL.md", () =
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  assert.deepEqual(directories, SKILLS);
+  assert.deepEqual(directories, ["elevenlabs-free-transcribe"]);
 
   const index = readFileSync(join(SKILLS_DIR, "README.md"), "utf8");
-  for (const skill of SKILLS) {
-    const dir = join(SKILLS_DIR, skill);
-    const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
-    assert.equal(pkg.name, `@openeditorflow/skill-${skill}`);
-    assert.equal(pkg.version, "1.0.0");
-    assert.equal(pkg.private, true);
-    assert.ok(pkg.description, `${skill}: description`);
-    assert.ok(pkg.license, `${skill}: license`);
-    assert.equal(pkg.repository.directory, `skills/${skill}`);
-    assert.ok(existsSync(join(dir, "SKILL.md")), `${skill}: SKILL.md`);
+  const dir = join(SKILLS_DIR, "elevenlabs-free-transcribe");
+  const pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+  assert.equal(pkg.name, "@openeditorflow/skill-elevenlabs-free-transcribe");
+  assert.equal(pkg.version, "3.0.3");
+  assert.equal(pkg.private, true);
+  assert.ok(pkg.description, "description");
+  assert.ok(pkg.license, "license");
+  assert.equal(pkg.repository.directory, "skills/elevenlabs-free-transcribe");
+  assert.ok(existsSync(join(dir, "SKILL.md")), "SKILL.md");
 
-    const changelog = readFileSync(join(dir, "CHANGELOG.md"), "utf8");
-    assert.ok(changelog.includes(`## [${pkg.version}]`), `${skill}: changelog entry`);
-    assert.ok(index.includes(`[\`${skill}\`](${skill}/SKILL.md)`), `${skill}: index link`);
-    assert.ok(index.includes(`\`${pkg.version}\``), `${skill}: index version`);
+  const changelog = readFileSync(join(dir, "CHANGELOG.md"), "utf8");
+  assert.ok(changelog.includes("## [3.0.3]"), "changelog entry");
+  assert.ok(index.includes("[`elevenlabs-free-transcribe`](elevenlabs-free-transcribe/SKILL.md)"), "index link");
+  assert.ok(index.includes("`3.0.3`"), "index version");
+  for (const release of RELEASES) {
+    assert.ok(index.includes(`\`${release.semver}\``), `index lists ${release.semver}`);
+    assert.ok(index.includes(release.legacy), `index lists legacy ${release.legacy}`);
+  }
 
-    for (const file of pkg.files) {
-      assert.ok(existsSync(join(dir, file)), `${skill}: missing declared file ${file}`);
-    }
+  for (const file of pkg.files) {
+    assert.ok(existsSync(join(dir, file)), `missing declared file ${file}`);
   }
 });
 
-test("github-issues package includes all references and all files in its release zip", () => {
-  const refs = readdirSync(join(SKILLS_DIR, "github-issues", "references"))
-    .filter((name) => name.endsWith(".md"))
-    .sort();
-  assert.equal(refs.length, 10);
+test("release script maps legacy tags to canonical semver", () => {
+  assert.equal(canonicalVersion("v1"), "1.0.0");
+  assert.equal(canonicalVersion("v2.2"), "2.2.0");
+  assert.deepEqual(parseTag("elevenlabs-free-transcribe@v1.0.0"), {
+    skill: "elevenlabs-free-transcribe",
+    version: "1.0.0",
+    originalVersion: "1.0.0",
+  });
+  assert.deepEqual(parseTag("elevenlabs-free-transcribe@v2.1"), {
+    skill: "elevenlabs-free-transcribe",
+    version: "2.1.0",
+    originalVersion: "2.1",
+  });
+  assert.throws(() => parseTag("elevenlabs-free-transcribe-v1.0.0"), /Invalid tag/);
+  assert.throws(() => parseTag("elevenlabs-free-transcribe@1.0.0"), /Invalid tag/);
+});
 
+test("latest release zip includes all skill files under one top-level folder", () => {
   const out = mkdtempSync(join(tmpdir(), "oes-skill-"));
   try {
-    const result = runRelease(["--tag", "github-issues@v1.0.0", "--out", out]);
+    const result = runRelease(["--tag", "elevenlabs-free-transcribe@v3.0.3", "--out", out]);
     assert.equal(result.status, 0, result.stderr);
-    const buffer = readFileSync(join(out, "github-issues-v1.0.0.zip"));
+    const buffer = readFileSync(join(out, "elevenlabs-free-transcribe-v3.0.3.zip"));
     const names = zipEntryNames(buffer);
-
-    assert.equal(names.length, 15);
-    assert.ok(names.every((name) => name.startsWith("github-issues/")));
+    assert.equal(names.length, RELEASES.at(-1).files);
+    assert.ok(names.every((name) => name.startsWith("elevenlabs-free-transcribe/")));
     for (const expected of [
-      "github-issues/SKILL.md",
-      "github-issues/package.json",
-      "github-issues/CHANGELOG.md",
-      "github-issues/ATTRIBUTION.md",
-      "github-issues/LICENSE",
-      ...refs.map((ref) => `github-issues/references/${ref}`),
+      "elevenlabs-free-transcribe/SKILL.md",
+      "elevenlabs-free-transcribe/package.json",
+      "elevenlabs-free-transcribe/CHANGELOG.md",
+      "elevenlabs-free-transcribe/.gitignore",
+      "elevenlabs-free-transcribe/scripts/setup_check.mjs",
+      "elevenlabs-free-transcribe/references/manual-provisioning.md",
     ]) {
       assert.ok(names.includes(expected), `zip missing ${expected}`);
     }
+    assert.ok(!names.some((name) => DENY.some((deny) => name.endsWith(`/${deny}`))));
+
+    const dryRun = runRelease(["--tag", "elevenlabs-free-transcribe@v3.0.3", "--out", out, "--dry-run"]);
+    assert.equal(dryRun.status, 0, dryRun.stderr);
+    assert.match(dryRun.stdout, /Dry run: elevenlabs-free-transcribe@v3\.0\.3 is valid \(17 files\)/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
 });
 
-test("release script supports dry-run and rejects mismatched or malformed tags", () => {
-  const out = mkdtempSync(join(tmpdir(), "oes-dry-"));
+test("release script rejects mismatched tags and excludes credentials/runtime files", () => {
+  const out = mkdtempSync(join(tmpdir(), "oes-deny-"));
   try {
-    const dryRun = runRelease(["--tag", "github-issues@v1.0.0", "--out", out, "--dry-run"]);
-    assert.equal(dryRun.status, 0, dryRun.stderr);
-    assert.match(dryRun.stdout, /Dry run: github-issues@v1\.0\.0 is valid \(15 files\)/);
-    assert.equal(existsSync(join(out, "github-issues-v1.0.0.zip")), false);
+    const skillDir = join(out, "skills", "deny-skill");
+    mkdirSync(join(skillDir, "scripts"), { recursive: true });
+    writeFileSync(join(skillDir, "package.json"), JSON.stringify({
+      name: "@openeditorflow/skill-deny-skill",
+      version: "1.0.0",
+      description: "deny list test",
+      license: "MIT",
+      private: true,
+      files: ["SKILL.md"],
+      repository: { directory: "skills/deny-skill" },
+    }));
+    writeFileSync(join(skillDir, "SKILL.md"), "---\nname: deny-skill\n---\n");
+    writeFileSync(join(skillDir, "CHANGELOG.md"), "## [1.0.0] - 2026-12-29\n\nInitial.\n");
+    for (const deny of DENY) {
+      const target = join(skillDir, deny);
+      mkdirSync(join(target, ".."), { recursive: true });
+      writeFileSync(target, "SENSITIVE");
+    }
+
+    const result = spawnSync(process.execPath, [SCRIPT, "--tag", "deny-skill@v1.0.0", "--out", join(out, "dist")], {
+      encoding: "utf8",
+      cwd: out,
+    });
+    assert.equal(result.status, 0, result.stderr);
+    const names = zipEntryNames(readFileSync(join(out, "dist", "deny-skill-v1.0.0.zip")));
+    assert.deepEqual(names, ["deny-skill/CHANGELOG.md", "deny-skill/SKILL.md", "deny-skill/package.json"]);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
 
-  const mismatch = runRelease(["--tag", "github-issues@v9.9.9", "--dry-run"]);
+  const mismatch = runRelease(["--tag", "elevenlabs-free-transcribe@v9.9.9", "--dry-run"]);
   assert.notEqual(mismatch.status, 0);
   assert.match(mismatch.stderr, /does not match/);
-
-  assert.deepEqual(parseTag("github-issues@v1.0.0"), { skill: "github-issues", version: "1.0.0" });
-  assert.throws(() => parseTag("github-issues-v1.0.0"), /Invalid tag/);
-  assert.throws(() => parseTag("github-issues@1.0.0"), /Invalid tag/);
 });
 
-test("repository docs no longer point at .opencode/skill", () => {
+test("repository docs no longer point at OpenMySet governance or .opencode/skill", () => {
   for (const relativePath of [
     "README.md",
     "AGENTS.md",
     "CONTRIBUTING.md",
-    "docs/GITHUB_ISSUES_WORKFLOW.md",
-    "docs/AI_USAGE_OPTIMIZATION.md",
+    "docs/TRANSLATIONS.md",
     ".github/copilot-instructions.md",
   ]) {
     const content = readFileSync(join(ROOT, relativePath), "utf8");
     assert.ok(!content.includes(".opencode/skill"), `${relativePath} still references .opencode/skill`);
+    assert.ok(!content.includes("no issue, no work"), `${relativePath} still references issue-first gate`);
   }
 });

@@ -9,9 +9,9 @@
 </p>
 <p align="center">ทักษะการตัดต่อ เวิร์กโฟลว์ เอกสาร และงานวิจัย รวมไว้ในที่เดียว</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 เวิร์กโฟลว์ คู่มือ และบันทึกงานวิจัยอยู่ใน `docs/` ในรูปแบบไฟล์ Markdown
 
+
 ### เวิร์กโฟลว์และการกำกับดูแล
 
-รีโปนี้ใช้เวิร์กโฟลว์แบบ issue-first ของ [OpenMySet](https://github.com/engrtarun/OpenMySet):
+รีโปนี้ไม่ใช่เทมเพลต แต่เป็นแคตตาล็อกทักษะการตัดต่อส่วนตัว ไม่มี issue-label gate หรือกฎ OpenMySet ที่นี่
 
-- **ไม่มี issue ไม่มีงาน** การเปลี่ยนแปลงทุกอย่างเริ่มจาก issue ที่ติดตามได้ ป้ายกำกับ และไมล์สโตน
-- **แบรนช์และ PR** ใช้แบรนช์ตามธรรมเนียม ใส่ `Closes #N` ในคำอธิบาย PR และผ่านการตรวจ **Issue & label gate** ที่จำเป็น
+- **ทักษะแต่ละตัวมีเวอร์ชันของตัวเอง** แท็ก `elevenlabs-free-transcribe@<version>` เผยแพร่ ZIP สำหรับแต่ละเวอร์ชัน
 - **สัญญาของเอเจนต์** อ่าน [`AGENTS.md`](../AGENTS.md) ก่อนแก้ไข
 
-สัญญาฉบับเต็ม: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md)
-การตั้งค่าประหยัดโทเคน AI: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md)
+ดาวน์โหลด ZIP จาก GitHub Release ล่าสุดแล้วแตกไฟล์ในโฟลเดอร์ทักษะ หรือติดตั้งผ่าน CLI:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+เวอร์ชันเก่ามีให้ดาวน์โหลดเป็น asset แยกแต่ละรายการ แต่ละ ZIP มีโฟลเดอร์ `<skill-name>/` ระดับบนสุด
 
 ### การตรวจสอบในเครื่อง
 
@@ -77,7 +82,7 @@
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### การมีส่วนร่วม

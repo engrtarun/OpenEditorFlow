@@ -9,9 +9,9 @@
 </p>
 <p align="center">Redigeringsferdigheter, arbeidsflyter, dokumentasjon og forskning på ett sted.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@ Versjonerte ferdigheter ligger i `skills/<skill-name>/` med `SKILL.md`, `package
 
 Arbeidsflyter, veiledninger og forskningsnotater hører hjemme i `docs/` som Markdown-filer.
 
+
 ### Arbeidsflyt og styring
 
-Dette repositoriet følger issue-first-arbeidsflyten til [OpenMySet](https://github.com/engrtarun/OpenMySet):
+Dette repositoryet er ikke en mal; det er et personlig katalog over redigeringsferdigheter. Her finnes ingen issue-label gate eller OpenMySet-regler.
 
-- **Ingen issue, ingen jobb.** Hver endring starter med et sporet issue, etiketter og en milepæl.
-- **Grener og PR-er.** Bruk en konvensjonell gren, ta med `Closes #N` i PR-beskrivelsen, og bestå den påkrevde **Issue & label gate**-sjekken.
-- **Agentkontrakt.** Les [`AGENTS.md`](../AGENTS.md) før du redigerer.
+- **Hver ferdighet har sin egen versjon.** Tagger `elevenlabs-free-transcribe@<version>` publiserer én ZIP per versjon.
+- **Agentkontrakt.** Les [`AGENTS.md`](../AGENTS.md) før redigering.
 
-Full kontrakt: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-AI-tokenbesparende oppsett: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+Last ned ZIP fra siste GitHub Release og pakk ut i ferdighetsmappen, eller installer via CLI:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Eldre versjoner finnes som individuelle release-assets. Hver ZIP har en `<skill-name>/`-mappe øverst.
 
 ### Lokale sjekker
 
@@ -77,7 +82,7 @@ AI-tokenbesparende oppsett: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_O
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Bidra

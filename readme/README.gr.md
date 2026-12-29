@@ -9,9 +9,9 @@
 </p>
 <p align="center">Δεξιότητες επεξεργασίας, ροές εργασίας, τεκμηρίωση και έρευνα σε ένα σημείο.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 Οι ροές εργασίας, οι οδηγοί και οι ερευνητικές σημειώσεις ανήκουν στο `docs/` ως αρχεία Markdown.
 
+
 ### Ροή εργασίας και διακυβέρνηση
 
-Αυτό το αποθετήριο ακολουθεί τη ροή εργασίας issue-first του [OpenMySet](https://github.com/engrtarun/OpenMySet):
+Αυτό το αποθετήριο δεν είναι πρότυπο· είναι προσωπικός κατάλογος δεξιοτήτων επεξεργασίας. Δεν υπάρχει issue-label gate ή κανόνες OpenMySet εδώ.
 
-- **Χωρίς issue, χωρίς δουλειά.** Κάθε αλλαγή ξεκινά με ένα παρακολουθούμενο issue, ετικέτες και ορόσημο.
-- **Κλάδοι και PR.** Χρησιμοποιήστε συμβατικό κλάδο, συμπεριλάβετε `Closes #N` στην περιγραφή του PR και περάστε τον υποχρεωτικό έλεγχο **Issue & label gate**.
-- **Σύμβαση πρακτόρων.** Διαβάστε το [`AGENTS.md`](../AGENTS.md) πριν από την επεξεργασία.
+- **Κάθε δεξιότητα έχει τη δική της έκδοση.** Οι ετικέτες `elevenlabs-free-transcribe@<version>` δημοσιεύουν ZIP για κάθε έκδοση.
+- **Συμβόλαιο πράκτορα.** Διαβάστε το [`AGENTS.md`](../AGENTS.md) πριν την επεξεργασία.
 
-Πλήρης σύμβαση: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-Ρύθμιση εξοικονόμησης token AI: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+Κατεβάστε το ZIP από την τελευταία έκδοση GitHub και αποσυμπιέστε το στον φάκελο δεξιοτήτων, ή εγκαταστήστε με CLI:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Οι παλιές εκδόσεις είναι διαθέσιμες ως ξεχωριστά assets. Κάθε ZIP περιέχει έναν φάκελο `<skill-name>/` στην κορυφή.
 
 ### Τοπικοί έλεγχοι
 
@@ -77,7 +82,7 @@
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Συνεισφορά

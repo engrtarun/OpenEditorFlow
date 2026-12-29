@@ -9,9 +9,9 @@
 </p>
 <p align="center">Kỹ năng biên tập, quy trình làm việc, tài liệu và nghiên cứu ở cùng một nơi.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@ Các kỹ năng có phiên bản nằm trong `skills/<skill-name>/` cùng `SKILL
 
 Quy trình làm việc, hướng dẫn và ghi chú nghiên cứu nằm trong `docs/` dưới dạng tệp Markdown.
 
+
 ### Quy trình làm việc và quản trị
 
-Kho mã này theo quy trình ưu tiên issue của [OpenMySet](https://github.com/engrtarun/OpenMySet):
+Kho này không phải mẫu; là danh mục kỹ năng biên tập cá nhân. Không có issue-label gate hay quy tắc OpenMySet ở đây.
 
-- **Không có issue, không làm việc.** Mọi thay đổi bắt đầu bằng một issue được theo dõi, nhãn và cột mốc.
-- **Nhánh và PR.** Dùng nhánh theo quy ước, ghi `Closes #N` trong mô tả PR và vượt qua kiểm tra bắt buộc **Issue & label gate**.
-- **Giao kèo tác nhân.** Đọc [`AGENTS.md`](../AGENTS.md) trước khi chỉnh sửa.
+- **Mỗi kỹ năng có phiên bản riêng.** Thẻ `elevenlabs-free-transcribe@<version>` phát hành ZIP cho từng phiên bản.
+- **Hợp đồng tác nhân.** Đọc [`AGENTS.md`](../AGENTS.md) trước khi sửa.
 
-Giao kèo đầy đủ: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-Thiết lập tiết kiệm token AI: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+Tải ZIP từ GitHub Release mới nhất và giải nén vào thư mục kỹ năng, hoặc cài qua CLI:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Phiên bản cũ có sẵn dưới dạng asset phát hành riêng. Mỗi ZIP chứa thư mục `<skill-name>/` ở cấp cao nhất.
 
 ### Kiểm tra cục bộ
 
@@ -77,7 +82,7 @@ Thiết lập tiết kiệm token AI: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Đóng góp

@@ -9,9 +9,9 @@
 </p>
 <p align="center">Düzenleme becerileri, iş akışları, belgeler ve araştırma tek bir yerde.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@ Sürümlenmiş beceriler `skills/<skill-name>/` altında `SKILL.md`, `package.js
 
 İş akışları, kılavuzlar ve araştırma notları Markdown dosyaları olarak `docs/` altında yer alır.
 
+
 ### İş akışı ve yönetişim
 
-Bu depo [OpenMySet](https://github.com/engrtarun/OpenMySet) önce-issue iş akışını izler:
+Bu depo bir şablon değil; kişisel düzenleme becerileri kataloğudur. Burada issue-label gate veya OpenMySet kuralları yoktur.
 
-- **Issue yoksa iş yok.** Her değişiklik izlenen bir issue, etiketler ve bir kilometre taşıyla başlar.
-- **Dallar ve PR'lar.** Geleneksel bir dal kullanın, PR açıklamasına `Closes #N` ekleyin ve zorunlu **Issue & label gate** kontrolünü geçin.
+- **Her becerinin kendi sürümü vardır.** `elevenlabs-free-transcribe@<version>` etiketleri her sürüm için ZIP yayınlar.
 - **Ajan sözleşmesi.** Düzenlemeden önce [`AGENTS.md`](../AGENTS.md) dosyasını okuyun.
 
-Tam sözleşme: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-AI token tasarrufu kurulumu: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+En son GitHub Release'tan ZIP indirip beceri klasörüne çıkarın veya CLI ile kurun:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+Eski sürümler ayrı release varlıkları olarak mevcuttur. Her ZIP'in en üstünde `<skill-name>/` klasörü bulunur.
 
 ### Yerel kontroller
 
@@ -77,7 +82,7 @@ AI token tasarrufu kurulumu: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Katkıda bulunma

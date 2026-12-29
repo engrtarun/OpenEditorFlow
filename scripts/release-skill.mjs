@@ -8,6 +8,30 @@ const SKILLS_DIR = join(ROOT, "skills");
 const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const TAG = /^([a-z0-9][a-z0-9-]*)@v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/;
 const SKILL_NAME = /^[a-z0-9][a-z0-9-]*$/;
+const LEGACY_VERSIONS = new Map([
+  ["1", "1.0.0"],
+  ["2", "2.0.0"],
+  ["2.1", "2.1.0"],
+  ["2.2", "2.2.0"],
+  ["3", "3.0.0"],
+  ["3.0", "3.0.0"],
+]);
+const BLOCKED_NAMES = new Set([".DS_Store", "accounts.json", "accounts.txt"]);
+const BLOCKED_PREFIXES = ["accounts.db", "_states", "_profiles", "_raw_exports", "_speedtest_work"];
+const BLOCKED_SUFFIXES = ["-lock.json", ".tmp", ".lock", ".log"];
+
+function isBlockedPath(name) {
+  const base = name.split(/[\\/]/).pop();
+  if (BLOCKED_NAMES.has(base)) return true;
+  if (base === "node_modules" || base === "package-lock.json" || base === "yarn.lock" || base === "pnpm-lock.yaml") return true;
+  if (BLOCKED_PREFIXES.some((prefix) => base === prefix || base.startsWith(prefix))) return true;
+  return BLOCKED_SUFFIXES.some((suffix) => base.endsWith(suffix));
+}
+
+export function canonicalVersion(version) {
+  const raw = String(version ?? "").replace(/^v/, "");
+  return LEGACY_VERSIONS.get(raw) ?? raw;
+}
 
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -37,12 +61,17 @@ function dosDateTime(date = new Date()) {
   return { time, day };
 }
 
+const LEGACY_TAG = /^([a-z0-9][a-z0-9-]*)@v(1|2|2\.1|2\.2)$/;
+
 export function parseTag(tag) {
-  const match = TAG.exec(String(tag ?? ""));
-  if (!match) {
-    throw new Error(`Invalid tag "${tag}". Expected <skill-name>@v<semver>, for example github-issues@v1.0.0.`);
+  const raw = String(tag ?? "");
+  const match = TAG.exec(raw);
+  if (match) return { skill: match[1], version: match[2], originalVersion: match[2] };
+  const legacy = LEGACY_TAG.exec(raw);
+  if (legacy) {
+    return { skill: legacy[1], version: canonicalVersion(legacy[2]), originalVersion: legacy[2] };
   }
-  return { skill: match[1], version: match[2] };
+  throw new Error(`Invalid tag "${tag}". Expected <skill-name>@v<semver> (or legacy @v1/@v2/@v2.1/@v2.2), for example elevenlabs-free-transcribe@v3.0.3.`);
 }
 
 export function validateSkill(skill, version) {
@@ -98,7 +127,7 @@ function collectFiles(skillDir, rootName, current = skillDir) {
   const entries = [];
   const children = readdirSync(current, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
   for (const child of children) {
-    if (child.name === ".DS_Store") continue;
+    if (isBlockedPath(child.name)) continue;
     const fullPath = join(current, child.name);
     if (child.isDirectory()) {
       entries.push(...collectFiles(skillDir, rootName, fullPath));
@@ -204,7 +233,10 @@ function usage() {
   node scripts/release-skill.mjs --skill <name> [--out dist] [--dry-run]
 
 Validates the skill package.json, SKILL.md, declared files, and CHANGELOG entry,
-then builds dist/<skill>-v<version>.zip for a GitHub Release.`;
+then builds dist/<skill>-v<version>.zip for a GitHub Release.
+Legacy tags @v1/@v2/@v2.1/@v2.2 map to canonical 1.0.0/2.0.0/2.1.0/2.2.0.
+Credentials and runtime files (accounts.*, _states/, _profiles/, _raw_exports/,
+node_modules/, lock/tmp files) are never included in the archive.`;
 }
 
 export function main(argv = process.argv.slice(2)) {

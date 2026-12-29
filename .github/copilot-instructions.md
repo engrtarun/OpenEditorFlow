@@ -1,27 +1,17 @@
-<!-- BEGIN:issue-first-workflow -->
 # Copilot / coding agent instructions
 
-Read [`AGENTS.md`](../AGENTS.md) and
-[`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md) before
-doing any work in `engrtarun/OpenEditorFlow`.
+Read [`AGENTS.md`](../AGENTS.md) before doing any work in
+`engrtarun/OpenEditorFlow`.
 
-**No issue, no work.** Before editing any file, creating a branch, committing,
-opening a PR, or deploying, search the repository issues and create or reuse a
-tracked issue in `engrtarun/OpenEditorFlow` with:
+This repository is Tarun's personal catalog of editing skills. Each skill lives
+in `skills/<skill-name>/` with its own semantic version, changelog, and GitHub
+Release. Historical versions stay downloadable; new installs take the latest
+release. Agent-workflow governance lives in `engrtarun/OpenMySet`, not here.
 
-- a GitHub issue type (`Bug`, `Feature`, or `Task`);
-- orthogonal facet labels (`type/*`, 1-2 `area/*`, optional `status/*`,
-  optional `priority/*` or `severity:*`, minimal context labels; max 8);
-- a milestone;
-
-Use the repo-local skills in `skills/`:
-
-- `github-issues` for issue search, creation, labels, milestones, and closure;
-- `conventional-branch` for `type/issue-<n>-<description>` branch names;
-- `commit-message-storyteller` for Conventional Commit and PR narratives.
-
-Reference the issue (`Closes #N` / `Refs #N`) in the PR description, apply
-labels and a milestone to the PR, and wait for the required **Issue & label
-gate** check. Never bypass the gate, push directly to `main`, or weaken the
-workflow. Leave unrelated dirty files untouched and never paste secrets.
-<!-- END:issue-first-workflow -->
+- Keep `package.json` version canonical (`x.y.z`) and add the matching
+  `## [<version>]` section to `CHANGELOG.md` before tagging
+  `<skill-name>@v<version>`.
+- Never commit credentials or runtime files (`accounts.db*`, `accounts.json`,
+  `accounts.txt`, `_states/`, `_profiles/`, `_raw_exports/`, `node_modules/`).
+- Run `npm run check`, `npm test`, and `node scripts/check-readmes.mjs` before
+  finishing changes.

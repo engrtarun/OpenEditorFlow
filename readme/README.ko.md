@@ -9,9 +9,9 @@
 </p>
 <p align="center">편집 스킬, 워크플로, 문서, 리서치를 한곳에서.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 워크플로, 가이드, 리서치 노트는 Markdown 파일로 `docs/`에 둡니다.
 
+
 ### 워크플로 및 거버넌스
 
-이 저장소는 [OpenMySet](https://github.com/engrtarun/OpenMySet)의 이슈 우선 워크플로를 따릅니다:
+이 저장소는 템플릿이 아니라 편집 스킬 개인 카탈로그입니다. issue-label gate나 OpenMySet 규칙은 없습니다.
 
-- **이슈 없으면 작업 없음.** 모든 변경은 추적된 이슈, 라벨, 마일스톤에서 시작합니다.
-- **브랜치와 PR.** 관례적인 브랜치를 사용하고, PR 설명에 `Closes #N`을 포함하며, 필수 **Issue & label gate** 검사를 통과하세요.
-- **에이전트 계약.** 편집하기 전에 [`AGENTS.md`](../AGENTS.md)를 읽으세요.
+- **각 스킬에 자체 버전이 있습니다.** `elevenlabs-free-transcribe@<version>` 태그로 버전별 ZIP을 배포합니다.
+- **에이전트 계약.** 수정 전에 [`AGENTS.md`](../AGENTS.md)를 읽으세요.
 
-전체 계약: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md).
-AI 토큰 절약 설정: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md).
+최신 GitHub Release에서 ZIP을 내려받아 스킬 폴더에 압축 해제하거나 CLI로 설치하세요:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+이전 버전은 개별 릴리스 자산으로 제공됩니다. 각 ZIP 최상위에 `<skill-name>/` 폴더가 있습니다.
 
 ### 로컬 검사
 
@@ -77,7 +82,7 @@ AI 토큰 절약 설정: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTI
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### 기여

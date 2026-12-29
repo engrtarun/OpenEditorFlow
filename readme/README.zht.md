@@ -9,9 +9,9 @@
 </p>
 <p align="center">編輯技能、工作流程、文件與研究，全部集中在一處。</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 工作流程、指南與研究筆記以 Markdown 檔案形式放在 `docs/` 中。
 
+
 ### 工作流程與治理
 
-本儲存庫遵循 [OpenMySet](https://github.com/engrtarun/OpenMySet) 的 issue 優先工作流程：
+本儲存庫不是範本，而是個人編輯技能目錄。這裡沒有 issue-label gate，也沒有 OpenMySet 規則。
 
-- **沒有 issue，就不動手。** 每項變更都從受追蹤的 issue、標籤與里程碑開始。
-- **分支與 PR。** 使用慣例式分支，在 PR 描述中包含 `Closes #N`，並通過必要的 **Issue & label gate** 檢查。
-- **代理約定。** 編輯前請先閱讀 [`AGENTS.md`](../AGENTS.md)。
+- **每個技能都有自己的版本。** `elevenlabs-free-transcribe@<version>` 標籤為每個版本發布可下載的 ZIP。
+- **代理約定。** 編輯前請閱讀 [`AGENTS.md`](../AGENTS.md)。
 
-完整約定：[`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md)。
-AI 節省 token 設定：[`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md)。
+從最新 GitHub Release 下載 ZIP 並解壓到技能目錄，或透過 CLI 安裝：
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+舊版本可作為單獨的 release 資源下載。每個 ZIP 頂層都有一個 `<skill-name>/` 目錄。
 
 ### 本機檢查
 
@@ -77,7 +82,7 @@ AI 節省 token 設定：[`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTI
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### 貢獻

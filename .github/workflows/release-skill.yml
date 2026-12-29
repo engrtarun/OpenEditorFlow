@@ -24,4 +24,16 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" dist/*.zip --title "${GITHUB_REF_NAME}" --generate-notes
+          TAG: ${{ github.ref_name }}
+        run: |
+          NOTES="Release for ${TAG}. Download the ZIP below and extract it into your skills folder."
+          case "${TAG}" in
+            elevenlabs-free-transcribe@v1) NOTES="${NOTES}"$'\n'"Legacy label: v1 (canonical 1.0.0). Historical snapshot — use v3.0.3 for new installs." ;;
+            elevenlabs-free-transcribe@v2) NOTES="${NOTES}"$'\n'"Legacy label: v2 (canonical 2.0.0). Historical snapshot — use v3.0.3 for new installs." ;;
+            elevenlabs-free-transcribe@v2.1) NOTES="${NOTES}"$'\n'"Legacy label: v2.1 (canonical 2.1.0). Historical snapshot — use v3.0.3 for new installs." ;;
+            elevenlabs-free-transcribe@v2.2) NOTES="${NOTES}"$'\n'"Legacy label: v2.2 (canonical 2.2.0). Historical snapshot — use v3.0.3 for new installs." ;;
+            elevenlabs-free-transcribe@v3.0.2) NOTES="${NOTES}"$'\n'"Known historical bug: scripts/pw_speedrun.cjs has a duplicate-results syntax error. Use v3.0.3." ;;
+            elevenlabs-free-transcribe@v3.0.3) NOTES="${NOTES}"$'\n'"Latest / recommended release for new installs." ;;
+            *) NOTES="${NOTES}"$'\n'"Historical snapshot — use the latest release for new installs." ;;
+          esac
+          gh release create "${TAG}" dist/*.zip --title "${TAG}" --notes "${NOTES}"

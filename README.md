@@ -9,9 +9,9 @@
 </p>
 <p align="center">Editing skills, workflows, docs, and research in one place.</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -47,8 +47,8 @@
 
 | Path | Purpose |
 | --- | --- |
-| [`skills/`](skills/README.md) | Versioned editing and repo-workflow skills. Each folder has a `SKILL.md`, `package.json`, and `CHANGELOG.md`. |
-| [`docs/`](docs/) | Workflows, guides, and translation notes. |
+| [`skills/`](skills/README.md) | Personal editing skills. Each folder has a `SKILL.md`, `package.json`, `CHANGELOG.md`, and its own versioned GitHub Release. |
+| [`docs/`](docs/) | Guides and translation notes. |
 | [`readme/`](readme/README.hi.md) | README translations in 22 languages; English lives at the root. |
 
 ### Editing skills
@@ -58,23 +58,24 @@ and `CHANGELOG.md`. Reference material stays next to the skill under
 `references/`.
 
 > [!TIP]
-> Every skill carries its own version, changelog, and release tag. See [`skills/README.md`](skills/README.md) for install steps and the current version table.
+> Every skill carries its own version, changelog, and release tag. New installs
+> should take the **latest** release; older versions stay downloadable from
+> [`Releases`](https://github.com/engrtarun/OpenEditorFlow/releases). See
+> [`skills/README.md`](skills/README.md) for the version table and install steps.
 
 Workflow, guides, and research notes belong in `docs/` as Markdown files.
 
-### Workflow and governance
+### Install a skill
 
-This repository follows the [OpenMySet](https://github.com/engrtarun/OpenMySet)
-issue-first workflow:
+Download the ZIP from the latest GitHub Release and extract it into your skills
+folder, or install via the `skills` CLI:
 
-- **No issue, no work.** Every change starts with a tracked issue, labels, and a
-  milestone.
-- **Branches and PRs.** Use a conventional branch, include `Closes #N` in the PR
-  description, and pass the required **Issue & label gate** check.
-- **Agent contract.** Read [`AGENTS.md`](AGENTS.md) before editing.
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
 
-Full contract: [`docs/GITHUB_ISSUES_WORKFLOW.md`](docs/GITHUB_ISSUES_WORKFLOW.md).
-AI token-saving setup: [`docs/AI_USAGE_OPTIMIZATION.md`](docs/AI_USAGE_OPTIMIZATION.md).
+Older versions are available as individual release assets. Each ZIP contains a
+top-level `<skill-name>/` folder.
 
 ### Local checks
 
@@ -82,13 +83,14 @@ AI token-saving setup: [`docs/AI_USAGE_OPTIMIZATION.md`](docs/AI_USAGE_OPTIMIZAT
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### Contributing
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening an issue or PR. To add
-or improve a translation, follow [`docs/TRANSLATIONS.md`](docs/TRANSLATIONS.md).
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before adding a skill or translation.
+Agent instructions live in [`AGENTS.md`](AGENTS.md); translation rules live in
+[`docs/TRANSLATIONS.md`](docs/TRANSLATIONS.md).
 
 ---
 

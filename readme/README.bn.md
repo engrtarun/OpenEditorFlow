@@ -9,9 +9,9 @@
 </p>
 <p align="center">এডিটিং স্কিল, ওয়ার্কফ্লো, ডকুমেন্টেশন ও গবেষণা—সব এক জায়গায়।</p>
 <p align="center">
-  <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/issue-label-gate.yml"><img alt="Issue &amp; label gate" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/issue-label-gate.yml?style=flat-square&label=issue%20gate" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/engrtarun/OpenEditorFlow?style=flat-square&label=latest%20release" /></a>
   <a href="../package.json"><img alt="Node" src="https://img.shields.io/badge/node-22%2B-3C873A?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <img alt="Built on OpenMySet" src="https://img.shields.io/badge/built%20on-OpenMySet-FF5CA8?style=flat-square" />
+  <img alt="Personal editing skills catalog" src="https://img.shields.io/badge/catalog-personal%20skills-FF5CA8?style=flat-square" />
   <a href="https://github.com/engrtarun/OpenEditorFlow/actions/workflows/readme-lint.yml"><img alt="README multi-language lint" src="https://img.shields.io/github/actions/workflow/status/engrtarun/OpenEditorFlow/readme-lint.yml?style=flat-square&label=docs" /></a>
 </p>
 
@@ -60,16 +60,21 @@
 
 ওয়ার্কফ্লো, গাইড ও গবেষণা নোট Markdown ফাইল হিসেবে `docs/`-এ থাকে।
 
+
 ### ওয়ার্কফ্লো ও গভর্নেন্স
 
-এই রেপো [OpenMySet](https://github.com/engrtarun/OpenMySet)-এর issue-first ওয়ার্কফ্লো অনুসরণ করে:
+এই রিপো কোনো টেমপ্লেট নয়; এটি ব্যক্তিগত এডিটিং স্কিলের ক্যাটালগ। এখানে issue-label gate বা OpenMySet নিয়ম নেই।
 
-- **ইস্যু নেই, কাজ নেই।** প্রতিটি পরিবর্তন শুরু হয় ট্র্যাক করা ইস্যু, লেবেল ও মাইলস্টোন দিয়ে।
-- **ব্রাঞ্চ ও PR।** প্রচলিত ব্রাঞ্চ ব্যবহার করুন, PR বর্ণনায় `Closes #N` যোগ করুন এবং আবশ্যক **Issue & label gate** পরীক্ষা পাস করুন।
+- **প্রতিটি স্কিলের নিজস্ব ভার্সন আছে।** `elevenlabs-free-transcribe@<version>` ট্যাগ প্রতিটি ভার্সনের ZIP প্রকাশ করে।
 - **এজেন্ট চুক্তি।** সম্পাদনার আগে [`AGENTS.md`](../AGENTS.md) পড়ুন।
 
-সম্পূর্ণ চুক্তি: [`docs/GITHUB_ISSUES_WORKFLOW.md`](../docs/GITHUB_ISSUES_WORKFLOW.md)।
-AI টোকেন সাশ্রয়ের সেটআপ: [`docs/AI_USAGE_OPTIMIZATION.md`](../docs/AI_USAGE_OPTIMIZATION.md)।
+সর্বশেষ GitHub Release থেকে ZIP ডাউনলোড করে স্কিল ফোল্ডারে নিকালুন, অথবা CLI দিয়ে ইনস্টল করুন:
+
+```bash
+npx skills add engrtarun/OpenEditorFlow --skill elevenlabs-free-transcribe -y
+```
+
+পুরনো ভার্সন আলাদা release asset হিসেবে পাওয়া যায়। প্রতিটি ZIP-এর শীর্ষে `<skill-name>/` ফোল্ডার থাকে।
 
 ### স্থানীয় পরীক্ষা
 
@@ -77,7 +82,7 @@ AI টোকেন সাশ্রয়ের সেটআপ: [`docs/AI_USAGE_
 npm run check
 npm test
 node scripts/check-readmes.mjs
-node scripts/release-skill.mjs --tag github-issues@v1.0.0 --dry-run
+node scripts/release-skill.mjs --tag elevenlabs-free-transcribe@v3.0.3 --dry-run
 ```
 
 ### অবদান রাখা
