@@ -60,7 +60,7 @@ test("every skill has versioned package metadata, changelog, and SKILL.md", () =
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  assert.deepEqual(directories, ["elevenlabs-free-transcribe"]);
+  assert.deepEqual(directories, ["elevenlabs-free-transcribe", "meme-insert-pass"]);
 
   const index = readFileSync(join(SKILLS_DIR, "README.md"), "utf8");
   const dir = join(SKILLS_DIR, "elevenlabs-free-transcribe");
@@ -84,6 +84,22 @@ test("every skill has versioned package metadata, changelog, and SKILL.md", () =
 
   for (const file of pkg.files) {
     assert.ok(existsSync(join(dir, file)), `missing declared file ${file}`);
+  }
+
+  const memeDir = join(SKILLS_DIR, "meme-insert-pass");
+  const memePkg = JSON.parse(readFileSync(join(memeDir, "package.json"), "utf8"));
+  assert.equal(memePkg.name, "@openeditorflow/skill-meme-insert-pass");
+  assert.equal(memePkg.version, "1.0.0");
+  assert.equal(memePkg.private, true);
+  assert.ok(memePkg.description, "meme description");
+  assert.equal(memePkg.license, "MIT");
+  assert.equal(memePkg.repository.directory, "skills/meme-insert-pass");
+  assert.ok(existsSync(join(memeDir, "SKILL.md")), "meme SKILL.md");
+  assert.ok(readFileSync(join(memeDir, "CHANGELOG.md"), "utf8").includes("## [1.0.0]"), "meme changelog entry");
+  assert.ok(index.includes("[`meme-insert-pass`](meme-insert-pass/SKILL.md)"), "index links meme-insert-pass");
+  assert.ok(index.includes("`1.0.0`"), "index version");
+  for (const file of memePkg.files) {
+    assert.ok(existsSync(join(memeDir, file)), `missing declared file ${file}`);
   }
 });
 

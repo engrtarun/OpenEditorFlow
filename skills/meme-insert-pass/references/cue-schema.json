@@ -1,0 +1,25 @@
+{
+  "video": "C:\\path\\to\\locked_edit.mp4",
+  "output": "C:\\path\\to\\locked_edit_with_memes.mp4",
+  "protected": [
+    { "start": 8.133, "end": 94.173, "reason": "locked [Creator] opening" },
+    { "start": 105.067, "end": 108.5, "reason": "existing [MEME] +/-1.5s" }
+  ],
+  "defaults": { "mode": "full", "targetLufs": -16.5, "truePeak": -4.0, "exitGap": 0.067 },
+  "cues": [
+    {
+      "id": "M01",
+      "file": "C:\\Users\\pocot\\Videos\\memes\\kon hai ye log meme.mp4",
+      "at": 224.5,
+      "in": 0.22,
+      "out": 0.92,
+      "segments": [[0.22, 0.92], [3.12, 4.15]],
+      "mode": "full",
+      "crop": "1900:904:0:124",
+      "fit": "cover",
+      "gainDb": 0,
+      "rights": "UNKNOWN - user review required",
+      "note": "punchline landing; hard cut, zero animation"
+    }
+  ]
+}

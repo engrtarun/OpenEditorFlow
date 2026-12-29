@@ -12,6 +12,7 @@ Each skill is a standalone package under `skills/<skill-name>/`:
 | Skill | Latest | Use it for |
 | --- | --- | --- |
 | [`elevenlabs-free-transcribe`](elevenlabs-free-transcribe/SKILL.md) | `3.0.3` | Free long-video/audio transcription via ElevenLabs Scribe: temp-mail account rotation, Scribe-ready audio prep, JSON/SRT/VTT export, parallel speedrun. |
+| [`meme-insert-pass`](meme-insert-pass/SKILL.md) | `1.0.0` | Canary: meme template audit, contact sheets, clean full-screen video+audio cuts, PiP or SFX insertion, protected-zone checks, cue sheet and QC report. |
 
 ## `elevenlabs-free-transcribe` releases
 
@@ -31,6 +32,10 @@ point at the same commits as the canonical `@v<semver>` tags.
 | v3.0.1 | `3.0.1` | `elevenlabs-free-transcribe@v3.0.1` | `elevenlabs-free-transcribe-v3.0.1.zip` | Historical snapshot |
 | v3.0.2 | `3.0.2` | `elevenlabs-free-transcribe@v3.0.2` | `elevenlabs-free-transcribe-v3.0.2.zip` | Historical — broken `pw_speedrun.cjs` |
 | v3.0.3 | `3.0.3` | `elevenlabs-free-transcribe@v3.0.3` | `elevenlabs-free-transcribe-v3.0.3.zip` | **Latest / recommended** |
+
+## `meme-insert-pass` releases
+
+Canary `1.0.0`: `meme-insert-pass@v1.0.0` / `meme-insert-pass-v1.0.0.zip`.
 
 ## Install a skill
 

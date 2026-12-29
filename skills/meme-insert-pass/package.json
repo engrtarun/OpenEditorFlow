@@ -1,0 +1,19 @@
+{
+  "name": "@openeditorflow/skill-meme-insert-pass",
+  "version": "1.0.0",
+  "description": "Canary v1.0.0: premium meme insertion pass for talking-head videos. Audits meme templates (ffprobe, cropdetect, silencedetect, loudness, contact sheets), then renders clean hard-cut full-screen video+audio memes, centered PiP, or audio-only SFX into a locked A-roll timeline with protected-zone checks, exact aspect/loudness normalization, stitched punchline segments, and QC/cue-sheet reports. No animations, zooms, or transitions.",
+  "license": "MIT",
+  "private": true,
+  "files": [
+    "CHANGELOG.md",
+    "references/cue-schema.json",
+    "scripts/apply_memes.mjs",
+    "scripts/audit_memes.mjs",
+    "SKILL.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/engrtarun/OpenEditorFlow.git",
+    "directory": "skills/meme-insert-pass"
+  }
+}
