@@ -144,6 +144,22 @@ test("latest release zip includes all skill files under one top-level folder", (
     const dryRun = runRelease(["--tag", "elevenlabs-free-transcribe@v3.0.3", "--out", out, "--dry-run"]);
     assert.equal(dryRun.status, 0, dryRun.stderr);
     assert.match(dryRun.stdout, /Dry run: elevenlabs-free-transcribe@v3\.0\.3 is valid \(17 files\)/);
+
+    const meme = runRelease(["--tag", "meme-insert-pass@v1.0.0", "--out", out]);
+    assert.equal(meme.status, 0, meme.stderr);
+    const memeNames = zipEntryNames(readFileSync(join(out, "meme-insert-pass-v1.0.0.zip")));
+    assert.equal(memeNames.length, 6);
+    assert.ok(memeNames.every((name) => name.startsWith("meme-insert-pass/")));
+    for (const expected of [
+      "meme-insert-pass/SKILL.md",
+      "meme-insert-pass/package.json",
+      "meme-insert-pass/CHANGELOG.md",
+      "meme-insert-pass/scripts/apply_memes.mjs",
+      "meme-insert-pass/scripts/audit_memes.mjs",
+      "meme-insert-pass/references/cue-schema.json",
+    ]) {
+      assert.ok(memeNames.includes(expected), `meme zip missing ${expected}`);
+    }
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
