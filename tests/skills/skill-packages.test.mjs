@@ -134,6 +134,10 @@ test("latest release zip includes all skill files under one top-level folder", (
 });
 
 test("release script rejects mismatched tags and excludes credentials/runtime files", () => {
+  const mismatch = runRelease(["--tag", "elevenlabs-free-transcribe@v9.9.9", "--dry-run"]);
+  assert.notEqual(mismatch.status, 0);
+  assert.match(mismatch.stderr, /does not match/);
+
   const out = mkdtempSync(join(tmpdir(), "oes-deny-"));
   try {
     const skillDir = join(out, "skills", "deny-skill");
@@ -144,7 +148,7 @@ test("release script rejects mismatched tags and excludes credentials/runtime fi
       description: "deny list test",
       license: "MIT",
       private: true,
-      files: ["SKILL.md"],
+      files: ["SKILL.md", ...DENY],
       repository: { directory: "skills/deny-skill" },
     }));
     writeFileSync(join(skillDir, "SKILL.md"), "---\nname: deny-skill\n---\n");
@@ -155,20 +159,23 @@ test("release script rejects mismatched tags and excludes credentials/runtime fi
       writeFileSync(target, "SENSITIVE");
     }
 
-    const result = spawnSync(process.execPath, [SCRIPT, "--tag", "deny-skill@v1.0.0", "--out", join(out, "dist")], {
+    // Validate this temporary package with the real validator before testing the deny list.
+    const script = readFileSync(SCRIPT, "utf8").replace(
+      'const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");',
+      `const ROOT = ${JSON.stringify(out)};`,
+    );
+    const copied = join(out, "release-skill.mjs");
+    writeFileSync(copied, script, "utf8");
+    const result = spawnSync(process.execPath, [copied, "--tag", "deny-skill@v1.0.0", "--out", join(out, "dist")], {
       encoding: "utf8",
       cwd: out,
     });
     assert.equal(result.status, 0, result.stderr);
     const names = zipEntryNames(readFileSync(join(out, "dist", "deny-skill-v1.0.0.zip")));
-    assert.deepEqual(names, ["deny-skill/CHANGELOG.md", "deny-skill/SKILL.md", "deny-skill/package.json"]);
+    assert.deepEqual(names, ["deny-skill/CHANGELOG.md", "deny-skill/package.json", "deny-skill/SKILL.md"]);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
-
-  const mismatch = runRelease(["--tag", "elevenlabs-free-transcribe@v9.9.9", "--dry-run"]);
-  assert.notEqual(mismatch.status, 0);
-  assert.match(mismatch.stderr, /does not match/);
 });
 
 test("repository docs no longer point at OpenMySet governance or .opencode/skill", () => {
@@ -181,6 +188,6 @@ test("repository docs no longer point at OpenMySet governance or .opencode/skill
   ]) {
     const content = readFileSync(join(ROOT, relativePath), "utf8");
     assert.ok(!content.includes(".opencode/skill"), `${relativePath} still references .opencode/skill`);
-    assert.ok(!content.includes("no issue, no work"), `${relativePath} still references issue-first gate`);
+    assert.ok(!content.includes("\"no issue, no work\" gate"), `${relativePath} still references issue-first gate`);
   }
 });

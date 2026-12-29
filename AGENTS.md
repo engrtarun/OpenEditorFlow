@@ -8,8 +8,7 @@ and GitHub Release. Every historical version stays downloadable; a fresh install
 should always pick the latest release.
 
 Agent-workflow skills (issue governance, commit messages, branch naming, token
-saving) belong in `engrtarun/OpenMySet`, not here. Do not add OpenMySet's
-"no issue, no work" gate to this repository.
+saving) belong in `engrtarun/OpenMySet`, not here.
 
 ## Layout
 

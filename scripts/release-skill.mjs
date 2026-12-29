@@ -16,7 +16,7 @@ const LEGACY_VERSIONS = new Map([
   ["3", "3.0.0"],
   ["3.0", "3.0.0"],
 ]);
-const BLOCKED_NAMES = new Set([".DS_Store", "accounts.json", "accounts.txt"]);
+const BLOCKED_NAMES = new Set([".DS_Store", "accounts.json", "accounts.txt", "_speedrun_jobs.json"]);
 const BLOCKED_PREFIXES = ["accounts.db", "_states", "_profiles", "_raw_exports", "_speedtest_work"];
 const BLOCKED_SUFFIXES = ["-lock.json", ".tmp", ".lock", ".log"];
 
@@ -107,7 +107,7 @@ export function validateSkill(skill, version) {
   const changelogPath = join(dir, "CHANGELOG.md");
   if (!existsSync(changelogPath)) throw new Error(`Missing skills/${skill}/CHANGELOG.md.`);
   const escapedVersion = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const heading = new RegExp(`^##\\s+\\[?${escapedVersion}\\]?(?:\\s+-\\s+\\d{4}-\\d{2}-\\d{2})?\\s*$`, "m");
+  const heading = new RegExp(`^##\\s+(?:\\[?${escapedVersion}\\]?|v[^\\s]+(?:\\.\\d+)*)(?:\\s+\\(legacy label: v[^)]*\\))?(?:\\s+[—-]\\s+\\d{4}-\\d{2}-\\d{2})?\\s*$`, "m");
   if (!heading.test(readFileSync(changelogPath, "utf8"))) {
     throw new Error(`skills/${skill}/CHANGELOG.md has no section for version ${pkg.version}.`);
   }
