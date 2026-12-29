@@ -98,6 +98,15 @@ test("every skill has versioned package metadata, changelog, and SKILL.md", () =
   assert.ok(readFileSync(join(memeDir, "CHANGELOG.md"), "utf8").includes("## [1.0.0]"), "meme changelog entry");
   assert.ok(index.includes("[`meme-insert-pass`](meme-insert-pass/SKILL.md)"), "index links meme-insert-pass");
   assert.ok(index.includes("`1.0.0`"), "index version");
+
+  const rootReadme = readFileSync(join(ROOT, "README.md"), "utf8");
+  for (const [name, version] of [["elevenlabs-free-transcribe", "3.0.3"], ["meme-insert-pass", "1.0.0"]]) {
+    const link = `https://github.com/engrtarun/OpenEditorFlow/releases/tag/${name}%40v${version}`;
+    for (const doc of [rootReadme, index]) {
+      assert.ok(doc.includes(link), `missing per-skill release link ${link}`);
+      assert.ok(doc.includes(`alt="${name} v${version}"`), `missing per-skill badge ${name}`);
+    }
+  }
   for (const file of memePkg.files) {
     assert.ok(existsSync(join(memeDir, file)), `missing declared file ${file}`);
   }

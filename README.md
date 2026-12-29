@@ -57,6 +57,13 @@ Versioned skills live in `skills/<skill-name>/` with `SKILL.md`, `package.json`,
 and `CHANGELOG.md`. Reference material stays next to the skill under
 `references/`.
 
+Each skill has its own latest release badge and tag link:
+
+<p align="center">
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases/tag/elevenlabs-free-transcribe%40v3.0.3"><img alt="elevenlabs-free-transcribe v3.0.3" src="https://img.shields.io/badge/elevenlabs--free--transcribe-v3.0.3-FF5CA8?style=flat-square" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases/tag/meme-insert-pass%40v1.0.0"><img alt="meme-insert-pass v1.0.0" src="https://img.shields.io/badge/meme--insert--pass-v1.0.0-3C873A?style=flat-square" /></a>
+</p>
+
 > [!TIP]
 > Every skill carries its own version, changelog, and release tag. New installs
 > should take the **latest** release; older versions stay downloadable from

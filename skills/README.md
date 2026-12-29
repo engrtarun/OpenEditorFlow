@@ -7,6 +7,13 @@ Each skill is a standalone package under `skills/<skill-name>/`:
 - `CHANGELOG.md` — release notes, including an entry for the package version
 - `scripts/`, `references/`, `.gitignore` — optional support files
 
+## Latest per skill
+
+<p align="center">
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases/tag/elevenlabs-free-transcribe%40v3.0.3"><img alt="elevenlabs-free-transcribe v3.0.3" src="https://img.shields.io/badge/elevenlabs--free--transcribe-v3.0.3-FF5CA8?style=flat-square" /></a>
+  <a href="https://github.com/engrtarun/OpenEditorFlow/releases/tag/meme-insert-pass%40v1.0.0"><img alt="meme-insert-pass v1.0.0" src="https://img.shields.io/badge/meme--insert--pass-v1.0.0-3C873A?style=flat-square" /></a>
+</p>
+
 ## Catalog
 
 | Skill | Latest | Use it for |
