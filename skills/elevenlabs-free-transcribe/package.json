@@ -1,14 +1,20 @@
 {
   "name": "@openeditorflow/skill-elevenlabs-free-transcribe",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Transcribe long videos or audio for free with ElevenLabs Scribe by rotating disposable temp-mail accounts, with Scribe-ready audio prep (16 kHz mono FLAC, fast loudness normalization, equal silence-snapped parts) and organized output in a transcript folder next to the source. Each fresh account gets 10,000 credits (~18 min audio); for long media use the v3 parallel speedrun (4 parts in ~3 min with pre-provisioned accounts) and reuse accounts monthly via the local SQLite registry. Use for \"video ka transcript banao\", \"transcribe with ElevenLabs\", \"badi video ka transcript\", \"audio compress karke transcribe karo\", \"credits khatam ho gaye to naya account\", \"lambi video transcribe karo\", \"audio se srt/json/vtt banao\", \"transcript folder me organize karo\", or any long audio/video -> json/srt/vtt task using ElevenLabs.",
   "license": "MIT",
   "private": true,
   "files": [
     "CHANGELOG.md",
+    "references/parallel-speedrun.md",
+    "references/temp-mail-org-api.md",
     "scripts/accounts.mjs",
     "scripts/merge_transcripts.mjs",
     "scripts/prep_audio.mjs",
+    "scripts/probe_states.cjs",
+    "scripts/pw_export_only.cjs",
+    "scripts/pw_provision.cjs",
+    "scripts/pw_speedrun.cjs",
     "scripts/register_part.mjs",
     "SKILL.md"
   ],
